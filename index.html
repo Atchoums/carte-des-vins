@@ -286,9 +286,19 @@
       cursor: pointer;
     }
 
+    /* Réserve la place de la croix ✕ en haut à droite :
+       le badge du type (ROUGE, EFFERVESCENT...) ne passe plus dessous */
+    .sheet .popup-header {
+      padding-right: 44px;
+    }
+
+    .sheet .popup-badge {
+      margin-top: 3px;
+      flex-shrink: 0;
+    }
+
     .sheet .popup-title {
       font-size: 1.15rem;
-      padding-right: 36px;
     }
 
     .sheet .popup-cuvee {
