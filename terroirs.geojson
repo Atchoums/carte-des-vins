@@ -326,6 +326,370 @@
           ]
         ]
       }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nom": "Bordeaux",
+        "sol": "Graves, calcaire et argile",
+        "couleur": "#9333ea"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -1.25,
+              45.75
+            ],
+            [
+              -0.55,
+              45.85
+            ],
+            [
+              0.05,
+              45.55
+            ],
+            [
+              0.25,
+              44.95
+            ],
+            [
+              -0.15,
+              44.45
+            ],
+            [
+              -0.75,
+              44.35
+            ],
+            [
+              -1.15,
+              44.85
+            ],
+            [
+              -1.25,
+              45.35
+            ],
+            [
+              -1.25,
+              45.75
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nom": "Alsace",
+        "sol": "Granit, schiste, calcaire et grès selon les coteaux",
+        "couleur": "#22c55e"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              7.05,
+              49.05
+            ],
+            [
+              7.85,
+              48.95
+            ],
+            [
+              7.75,
+              48.35
+            ],
+            [
+              7.55,
+              47.85
+            ],
+            [
+              7.25,
+              47.55
+            ],
+            [
+              7.05,
+              47.85
+            ],
+            [
+              7.0,
+              48.45
+            ],
+            [
+              7.05,
+              49.05
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nom": "Jura",
+        "sol": "Marnes et calcaire",
+        "couleur": "#14b8a6"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              5.55,
+              47.35
+            ],
+            [
+              6.05,
+              47.25
+            ],
+            [
+              6.15,
+              46.75
+            ],
+            [
+              5.85,
+              46.45
+            ],
+            [
+              5.45,
+              46.75
+            ],
+            [
+              5.55,
+              47.35
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nom": "Savoie",
+        "sol": "Calcaire et éboulis",
+        "couleur": "#06b6d4"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              5.75,
+              46.35
+            ],
+            [
+              6.85,
+              46.35
+            ],
+            [
+              7.05,
+              45.75
+            ],
+            [
+              6.55,
+              45.25
+            ],
+            [
+              5.85,
+              45.45
+            ],
+            [
+              5.65,
+              45.95
+            ],
+            [
+              5.75,
+              46.35
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nom": "Sud-Ouest",
+        "sol": "Calcaire, argile et graves",
+        "couleur": "#84cc16"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -1.35,
+              44.35
+            ],
+            [
+              -0.5,
+              44.55
+            ],
+            [
+              0.6,
+              44.65
+            ],
+            [
+              1.9,
+              44.35
+            ],
+            [
+              2.35,
+              43.85
+            ],
+            [
+              1.8,
+              43.35
+            ],
+            [
+              0.6,
+              43.15
+            ],
+            [
+              -0.7,
+              43.25
+            ],
+            [
+              -1.35,
+              43.65
+            ],
+            [
+              -1.35,
+              44.35
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nom": "Languedoc",
+        "sol": "Calcaire, schiste et galets",
+        "couleur": "#e11d48"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              2.15,
+              43.65
+            ],
+            [
+              3.1,
+              43.75
+            ],
+            [
+              4.15,
+              43.75
+            ],
+            [
+              4.55,
+              43.45
+            ],
+            [
+              3.9,
+              43.15
+            ],
+            [
+              2.9,
+              43.15
+            ],
+            [
+              2.2,
+              43.3
+            ],
+            [
+              2.15,
+              43.65
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nom": "Roussillon",
+        "sol": "Schiste, granit et calcaire",
+        "couleur": "#fb7185"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              2.15,
+              42.85
+            ],
+            [
+              3.15,
+              42.85
+            ],
+            [
+              3.2,
+              42.35
+            ],
+            [
+              2.55,
+              42.25
+            ],
+            [
+              2.05,
+              42.5
+            ],
+            [
+              2.15,
+              42.85
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nom": "Corse",
+        "sol": "Granit et schiste",
+        "couleur": "#d946ef"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              8.55,
+              43.05
+            ],
+            [
+              9.55,
+              43.05
+            ],
+            [
+              9.65,
+              42.25
+            ],
+            [
+              9.35,
+              41.35
+            ],
+            [
+              8.75,
+              41.4
+            ],
+            [
+              8.5,
+              42.25
+            ],
+            [
+              8.55,
+              43.05
+            ]
+          ]
+        ]
+      }
     }
   ]
 }
