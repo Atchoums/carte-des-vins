@@ -245,6 +245,43 @@
       border-color: var(--accent);
     }
 
+    /* Jauges de profil rapide dans la fiche : Corps, Acidité, Tanins, Douceur */
+    .jauges {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px 18px;
+      margin: 8px 0 4px;
+    }
+
+    .jauge {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .jauge-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .jauge-segments {
+      display: inline-flex;
+      gap: 3px;
+    }
+
+    .jauge-segments span {
+      width: 14px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .jauge-segments span.plein {
+      background: var(--accent);
+    }
+
     /* Nom de la région écrit sur son contour */
     .region-label {
       background: rgba(15, 17, 21, 0.72);
@@ -694,6 +731,25 @@
     }
 
     // Fiche du vin : tiroir du bas sur mobile, panneau latéral sur écran large
+    // 4 curseurs visuels 1 à 5 : Corps, Acidité, Tanins, Douceur
+    function jaugesHtml(vin) {
+      if (!vin.jauges) return "";
+      const axes = [
+        ["Corps", vin.jauges.corps],
+        ["Acidité", vin.jauges.acidite],
+        ["Tanins", vin.jauges.tanins],
+        ["Douceur", vin.jauges.douceur]
+      ];
+      const rows = axes.map(([label, valeur]) => {
+        const niveau = Math.max(0, Math.min(5, Number(valeur) || 0));
+        const segments = [1, 2, 3, 4, 5]
+          .map(i => `<span class="${i <= niveau ? "plein" : ""}"></span>`).join("");
+        return `<div class="jauge"><span class="jauge-label">${label}</span>` +
+          `<span class="jauge-segments" role="img" aria-label="${label} : ${niveau} sur 5">${segments}</span></div>`;
+      }).join("");
+      return `<div class="jauges">${rows}</div>`;
+    }
+
     function openSheet(vin) {
       const color = typeColors[vin.type] || "#ffffff";
       const badgeTextColor = vin.type === "Rouge" ? "#ffffff" : "#0f1115";
@@ -715,6 +771,7 @@
         <div class="popup-row"><strong>Cépage(s) :</strong> ${escapeHtml((vin.cepages || []).join(", "))}</div>
         <div class="popup-row"><strong>Profil :</strong></div>
         <div class="tags">${tagsHtml}</div>
+        ${jaugesHtml(vin)}
         <div class="popup-row"><strong>Accord :</strong> ${escapeHtml(vin.accord)}</div>
         ${vin.note ? `<div class="popup-note">« ${escapeHtml(vin.note)} »</div>` : ""}
       `;

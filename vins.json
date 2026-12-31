@@ -14,6 +14,12 @@
       "Fruits noirs",
       "Poivré"
     ],
+    "jauges": {
+      "corps": 4,
+      "acidite": 3,
+      "tanins": 4,
+      "douceur": 1
+    },
     "accord": "Magret de canard ou côte de bœuf",
     "millesime": 2022,
     "lat": 45.0695,
@@ -35,6 +41,12 @@
       "Agrumes",
       "Minéral"
     ],
+    "jauges": {
+      "corps": 2,
+      "acidite": 5,
+      "tanins": 1,
+      "douceur": 1
+    },
     "accord": "Huîtres, fromage de chèvre frais ou gougères",
     "millesime": 2024,
     "lat": 47.7347,
@@ -58,6 +70,12 @@
       "Pêche",
       "Gourmand"
     ],
+    "jauges": {
+      "corps": 2,
+      "acidite": 4,
+      "tanins": 1,
+      "douceur": 2
+    },
     "accord": "Salade niçoise ou poissons grillés",
     "millesime": 2024,
     "lat": 43.2584,
@@ -81,6 +99,12 @@
       "Poire",
       "Brioché"
     ],
+    "jauges": {
+      "corps": 3,
+      "acidite": 5,
+      "tanins": 1,
+      "douceur": 2
+    },
     "accord": "Saint-Jacques poêlées ou apéritif",
     "millesime": "NV",
     "lat": 49.0489,
@@ -102,6 +126,12 @@
       "Cerise",
       "Soyeux"
     ],
+    "jauges": {
+      "corps": 3,
+      "acidite": 4,
+      "tanins": 2,
+      "douceur": 1
+    },
     "accord": "Charcuterie lyonnaise ou volaille rôtie",
     "millesime": 2022,
     "lat": 46.1539,
@@ -123,6 +153,12 @@
       "Fleurs blanches",
       "Silex"
     ],
+    "jauges": {
+      "corps": 3,
+      "acidite": 5,
+      "tanins": 1,
+      "douceur": 1
+    },
     "accord": "Crottin de Chavignol ou tartare de daurade",
     "millesime": 2023,
     "lat": 47.3316,
@@ -144,6 +180,12 @@
       "Agrumes",
       "Salin"
     ],
+    "jauges": {
+      "corps": 2,
+      "acidite": 5,
+      "tanins": 1,
+      "douceur": 1
+    },
     "accord": "Huîtres, coquilles Saint-Jacques crues ou poissons blancs",
     "millesime": 2024,
     "lat": 47.1046,
