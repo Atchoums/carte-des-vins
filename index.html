@@ -188,39 +188,12 @@
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
     }
 
-    /* Bouton « Autour de moi » */
-    .locate-btn {
-      position: fixed;
-      left: 12px;
-      bottom: 28px;
-      z-index: 1000;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      background: var(--surface);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 10px 16px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      font-family: inherit;
-      cursor: pointer;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-    }
-
-    .locate-btn:disabled {
-      opacity: 0.6;
-      cursor: wait;
-    }
 
     /* Bouton « Terroirs » : calques des grandes régions viticoles */
     .terroirs-btn {
       position: fixed;
       left: 12px;
-      bottom: 82px;
+      bottom: 28px;
       z-index: 1000;
       display: inline-flex;
       align-items: center;
@@ -587,7 +560,7 @@
 
     .search { background: rgba(255, 255, 255, 0.55); }
 
-    .locate-btn, .terroirs-btn {
+    .terroirs-btn {
       box-shadow: 0 8px 24px rgba(20, 49, 63, 0.2);
     }
     .terroirs-btn.active {
@@ -688,7 +661,6 @@
   <div id="map"></div>
 
   <button type="button" class="terroirs-btn active" id="terroirs-btn" aria-pressed="true">⛰ Terroirs</button>
-  <button type="button" class="locate-btn" id="locate-btn">◎ Autour de moi</button>
   <div class="empty-msg" id="empty-msg">Aucun vin ne correspond à ta recherche 🍷</div>
 
   <section class="sheet" id="sheet" aria-hidden="true">
@@ -971,50 +943,6 @@
       searchBoxEl.classList.remove("has-text");
       renderMarkers();
       searchInputEl.focus();
-    });
-
-    // Bouton « Autour de moi » : centre la carte sur ta position
-    const locateBtnEl = document.getElementById("locate-btn");
-    let userMarker = null;
-    let userAccuracyCircle = null;
-
-    locateBtnEl.addEventListener("click", () => {
-      if (!navigator.geolocation) {
-        locateBtnEl.textContent = "◎ Position indisponible";
-        return;
-      }
-      locateBtnEl.disabled = true;
-      locateBtnEl.textContent = "◎ Recherche de ta position…";
-      navigator.geolocation.getCurrentPosition(
-        position => {
-          const { latitude, longitude, accuracy } = position.coords;
-          if (userMarker) map.removeLayer(userMarker);
-          if (userAccuracyCircle) map.removeLayer(userAccuracyCircle);
-          userAccuracyCircle = L.circle([latitude, longitude], {
-            radius: accuracy,
-            color: "#2563eb",
-            weight: 1,
-            fillColor: "#2563eb",
-            fillOpacity: 0.12
-          }).addTo(map);
-          userMarker = L.circleMarker([latitude, longitude], {
-            radius: 8,
-            fillColor: "#2563eb",
-            color: "#ffffff",
-            weight: 3,
-            fillOpacity: 1
-          }).addTo(map).bindPopup("Tu es ici");
-          map.flyTo([latitude, longitude], Math.max(map.getZoom(), 11));
-          locateBtnEl.disabled = false;
-          locateBtnEl.textContent = "◎ Autour de moi";
-        },
-        () => {
-          locateBtnEl.disabled = false;
-          locateBtnEl.textContent = "◎ Position refusée ou introuvable";
-          setTimeout(() => { locateBtnEl.textContent = "◎ Autour de moi"; }, 3500);
-        },
-        { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }
-      );
     });
 
     // 6. Chargement des vins depuis vins.json, puis affichage initial
