@@ -116,6 +116,24 @@
     "lat": 47.3316,
     "lng": 2.8388,
     "note": "Précis et salin, belle longueur en bouche."
+  },
+  {
+    "nom": "Domaine de la Pépière",
+    "cuvee": "Briords",
+    "appellation": "Muscadet Sèvre et Maine sur Lie (Pays Nantais)",
+    "type": "Blanc",
+    "cepages": [
+      "Melon de Bourgogne"
+    ],
+    "profil": [
+      "Tendu",
+      "Agrumes",
+      "Salin"
+    ],
+    "accord": "Huîtres, coquilles Saint-Jacques crues ou poissons blancs",
+    "millesime": 2024,
+    "lat": 47.1046,
+    "lng": -1.4103,
+    "note": "Vieilles vignes sur granite, attaque vive et finale saline : le Muscadet de gastronomie."
   }
 ]
-
