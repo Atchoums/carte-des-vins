@@ -7,8 +7,6 @@
 
   <!-- Leaflet CSS -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
-  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
 
   <style>
     :root {
@@ -670,7 +668,6 @@
 
   <!-- Leaflet JS -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
   <script>
     // 1. Tes vins : ils vivent maintenant dans le fichier vins.json,
     // à côté de cette page. Pour ajouter une dégustation, ajoute une
@@ -688,7 +685,7 @@
     // 3. Initialisation de la carte centrée sur la France
     const map = L.map("map", {
       zoomControl: false
-    }).setView([46.7, 2.6], 6);
+    }).fitBounds([[41.2, -5.2], [51.2, 9.8]]);
 
     L.control.zoom({ position: "bottomright" }).addTo(map);
 
@@ -711,18 +708,8 @@
       }).addTo(map);
     });
 
-    // Regroupement des marqueurs proches (clustering) : au dézoom,
-    // les vins d'une même région se regroupent en une pastille chiffrée.
-    const markersLayer = L.markerClusterGroup({
-      showCoverageOnHover: false,
-      maxClusterRadius: 55,
-      spiderfyOnMaxZoom: true,
-      iconCreateFunction: cluster => L.divIcon({
-        html: `<span class="wine-cluster">${cluster.getChildCount()}</span>`,
-        className: "",
-        iconSize: [38, 38]
-      })
-    }).addTo(map);
+    // Marqueurs des vins, par-dessus les aplats des régions
+    const markersLayer = L.layerGroup().addTo(map);
 
     // Calques de terroirs : contours simplifiés des grandes régions
     // viticoles (terroirs.geojson), en transparence, activables au bouton.
@@ -767,7 +754,6 @@
           }
         });
         if (terroirsVisible) terroirsLayer.addTo(map);
-        markersLayer.bringToFront();
       })
       .catch(() => {
         terroirsBtnEl.disabled = true;
