@@ -537,10 +537,7 @@
 
     #map { background: var(--bg); }
 
-    /* Réchauffe le fond de carte gris clair en ton crème d'affiche */
-    .leaflet-tile-pane {
-      filter: sepia(0.32) saturate(0.72) brightness(1.03) contrast(0.96);
-    }
+    .leaflet-container { background: #f7f3ea; }
 
     .topbar { box-shadow: 0 8px 24px rgba(20, 49, 63, 0.18); }
 
@@ -578,13 +575,15 @@
     /* Nom de région en grandes capitales colorées, comme sur l'affiche */
     .region-label {
       background: transparent;
-      font-size: 0.82rem;
+      color: #ffffff;
+      font-size: 0.85rem;
       font-weight: 800;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.02em;
+      text-transform: none;
       padding: 0;
       text-shadow:
-        0 0 4px #f7f2e7, 0 0 4px #f7f2e7,
-        0 0 8px #f7f2e7, 0 1px 2px #f7f2e7;
+        0 0 3px rgba(92, 33, 41, 0.9), 0 0 3px rgba(92, 33, 41, 0.9),
+        0 1px 3px rgba(92, 33, 41, 0.9);
     }
 
     /* Fiche crème et bleu nuit */
@@ -689,26 +688,28 @@
     // 3. Initialisation de la carte centrée sur la France
     const map = L.map("map", {
       zoomControl: false
-    }).setView([46.6, 2.5], 6);
+    }).setView([46.7, 2.6], 6);
 
     L.control.zoom({ position: "bottomright" }).addTo(map);
 
-    // Fond de carte gris clair Esri (gratuit, sans clé API), réchauffé
-    // en crème par un filtre CSS, façon affiche. Les noms de villes
-    // sont dans un calque au-dessus des régions.
-    // Attention à l'ordre des tuiles Esri : {z}/{y}/{x}, pas {z}/{x}/{y}.
-    L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
-      attribution: 'Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ',
-      maxZoom: 16
-    }).addTo(map);
-
-    map.createPane("labelsPane");
-    map.getPane("labelsPane").style.zIndex = 650;
-    map.getPane("labelsPane").style.pointerEvents = "none";
-    L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}", {
-      pane: "labelsPane",
-      maxZoom: 16
-    }).addTo(map);
+    // Carte simple façon affiche : fond crème uni, silhouette de la
+    // France en beige, régions viticoles en aplats par-dessus.
+    const franceContour = [
+      [[-4.8,48.4],[-1.9,49.7],[0.2,49.4],[1.6,50.9],[4.2,50.0],[5.9,49.9],
+       [8.2,49.0],[8.0,47.6],[7.6,47.5],[6.8,46.4],[7.0,45.8],[6.8,44.9],
+       [7.5,43.6],[6.9,43.1],[5.1,43.2],[3.1,42.4],[2.2,42.4],[0.7,42.9],
+       [-1.8,43.4],[-1.3,45.7],[-1.2,46.3],[-2.2,47.2],[-4.7,48.4]],
+      [[8.55,43.05],[9.55,43.05],[9.65,42.25],[9.35,41.35],[8.75,41.4],[8.5,42.25]]
+    ];
+    franceContour.forEach(ring => {
+      L.polygon(ring.map(([lng, lat]) => [lat, lng]), {
+        color: "#cbbfa8",
+        weight: 1.5,
+        fillColor: "#e8e2d4",
+        fillOpacity: 1,
+        interactive: false
+      }).addTo(map);
+    });
 
     // Regroupement des marqueurs proches (clustering) : au dézoom,
     // les vins d'une même région se regroupent en une pastille chiffrée.
@@ -746,15 +747,15 @@
       .then(geojson => {
         terroirsLayer = L.geoJSON(geojson, {
           style: feature => ({
-            color: feature.properties.couleur,
-            weight: 1.2,
-            opacity: 0.85,
+            color: "#f7f3ea",
+            weight: 1.5,
+            opacity: 1,
             fillColor: feature.properties.couleur,
-            fillOpacity: 0.58
+            fillOpacity: 0.92
           }),
           onEachFeature: (feature, layer) => {
             layer.bindTooltip(
-              `<span style="color:${feature.properties.couleur_label || feature.properties.couleur}">${escapeHtml(feature.properties.nom)}</span>`, {
+              `<span>${escapeHtml(feature.properties.nom)}</span>`, {
               permanent: true,
               direction: "center",
               className: "region-label"

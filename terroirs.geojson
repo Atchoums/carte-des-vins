@@ -6,380 +6,43 @@
       "properties": {
         "nom": "Champagne",
         "sol": "Craie et calcaire",
-        "couleur": "#d9a441",
-        "couleur_label": "#b9822e"
+        "couleur": "#77815a"
       },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
           [
             [
-              3.4,
-              49.35
+              3.9,
+              50.0
             ],
             [
-              4.1,
-              49.42
+              5.1,
+              49.9
             ],
             [
-              4.65,
-              49.25
+              5.6,
+              49.2
             ],
             [
-              4.55,
-              48.85
-            ],
-            [
-              4.35,
-              48.45
-            ],
-            [
-              4.15,
-              48.05
-            ],
-            [
-              3.85,
-              48.05
-            ],
-            [
-              3.7,
-              48.55
-            ],
-            [
-              3.45,
-              48.95
-            ],
-            [
-              3.4,
-              49.35
-            ]
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "nom": "Vallée de la Loire",
-        "sol": "Calcaire, silex et granit selon les secteurs",
-        "couleur": "#4a6b84",
-        "couleur_label": "#3d5a70"
-      },
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [
-          [
-            [
-              -1.75,
-              47.35
-            ],
-            [
-              -1.2,
-              47.45
-            ],
-            [
-              -0.2,
-              47.55
-            ],
-            [
-              0.7,
-              47.45
-            ],
-            [
-              1.8,
-              47.55
-            ],
-            [
-              2.9,
-              47.55
-            ],
-            [
-              3.15,
-              47.25
-            ],
-            [
-              2.6,
-              47.05
-            ],
-            [
-              1.5,
-              47.05
-            ],
-            [
-              0.4,
-              47.15
-            ],
-            [
-              -0.8,
-              47.1
-            ],
-            [
-              -1.65,
-              46.95
-            ],
-            [
-              -1.75,
-              47.35
-            ]
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "nom": "Bourgogne",
-        "sol": "Calcaire et marnes",
-        "couleur": "#8e3b46",
-        "couleur_label": "#7c303c"
-      },
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [
-          [
-            [
-              3.35,
-              47.95
-            ],
-            [
-              3.95,
-              47.9
-            ],
-            [
-              4.35,
-              47.55
-            ],
-            [
-              5.15,
-              47.35
-            ],
-            [
-              5.05,
-              46.95
-            ],
-            [
-              4.85,
-              46.55
-            ],
-            [
-              4.65,
-              46.25
-            ],
-            [
-              4.35,
-              46.35
-            ],
-            [
-              4.15,
-              46.9
-            ],
-            [
-              3.85,
-              47.35
-            ],
-            [
-              3.45,
-              47.6
-            ],
-            [
-              3.35,
-              47.95
-            ]
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "nom": "Beaujolais",
-        "sol": "Granit et schiste",
-        "couleur": "#a26769",
-        "couleur_label": "#8c5457"
-      },
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [
-          [
-            [
-              4.45,
-              46.35
-            ],
-            [
-              4.85,
-              46.35
-            ],
-            [
-              4.85,
-              45.95
+              5.3,
+              48.4
             ],
             [
               4.6,
-              45.85
+              47.9
             ],
             [
-              4.35,
-              46.05
+              3.9,
+              48.2
             ],
             [
-              4.45,
-              46.35
-            ]
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "nom": "Vallée du Rhône",
-        "sol": "Granit au nord, galets et calcaire au sud",
-        "couleur": "#c96f4a",
-        "couleur_label": "#b25a36"
-      },
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [
-          [
-            [
-              4.65,
-              45.65
+              3.6,
+              49.0
             ],
             [
-              5.0,
-              45.45
-            ],
-            [
-              5.15,
-              44.9
-            ],
-            [
-              5.05,
-              44.35
-            ],
-            [
-              4.95,
-              43.85
-            ],
-            [
-              4.65,
-              43.55
-            ],
-            [
-              4.35,
-              43.75
-            ],
-            [
-              4.45,
-              44.35
-            ],
-            [
-              4.55,
-              44.95
-            ],
-            [
-              4.65,
-              45.35
-            ],
-            [
-              4.65,
-              45.65
-            ]
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "nom": "Provence",
-        "sol": "Schiste et calcaire",
-        "couleur": "#e0a184",
-        "couleur_label": "#c96a4a"
-      },
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [
-          [
-            [
-              5.4,
-              43.65
-            ],
-            [
-              6.15,
-              43.85
-            ],
-            [
-              6.95,
-              43.65
-            ],
-            [
-              6.85,
-              43.15
-            ],
-            [
-              6.0,
-              43.05
-            ],
-            [
-              5.35,
-              43.25
-            ],
-            [
-              5.4,
-              43.65
-            ]
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "nom": "Bordeaux",
-        "sol": "Graves, calcaire et argile",
-        "couleur": "#b56576",
-        "couleur_label": "#9d4f61"
-      },
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [
-          [
-            [
-              -1.25,
-              45.75
-            ],
-            [
-              -0.55,
-              45.85
-            ],
-            [
-              0.05,
-              45.55
-            ],
-            [
-              0.25,
-              44.95
-            ],
-            [
-              -0.15,
-              44.45
-            ],
-            [
-              -0.75,
-              44.35
-            ],
-            [
-              -1.15,
-              44.85
-            ],
-            [
-              -1.25,
-              45.35
-            ],
-            [
-              -1.25,
-              45.75
+              3.9,
+              50.0
             ]
           ]
         ]
@@ -390,44 +53,141 @@
       "properties": {
         "nom": "Alsace",
         "sol": "Granit, schiste, calcaire et grès selon les coteaux",
-        "couleur": "#8a8378",
-        "couleur_label": "#6f695e"
+        "couleur": "#d3a94e"
       },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
           [
             [
-              7.05,
-              49.05
+              7.0,
+              49.0
             ],
             [
-              7.85,
+              7.9,
               48.95
             ],
             [
-              7.75,
-              48.35
+              7.8,
+              47.6
             ],
             [
-              7.55,
-              47.85
-            ],
-            [
-              7.25,
-              47.55
-            ],
-            [
-              7.05,
-              47.85
+              7.2,
+              47.5
             ],
             [
               7.0,
-              48.45
+              48.3
             ],
             [
-              7.05,
-              49.05
+              7.0,
+              49.0
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nom": "Loire",
+        "sol": "Calcaire, silex et granit selon les secteurs",
+        "couleur": "#d3a94e"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -2.2,
+              48.0
+            ],
+            [
+              -0.8,
+              48.3
+            ],
+            [
+              0.8,
+              48.2
+            ],
+            [
+              2.2,
+              48.0
+            ],
+            [
+              3.2,
+              47.6
+            ],
+            [
+              2.8,
+              46.9
+            ],
+            [
+              1.2,
+              46.8
+            ],
+            [
+              -0.6,
+              46.9
+            ],
+            [
+              -1.9,
+              47.1
+            ],
+            [
+              -2.3,
+              47.6
+            ],
+            [
+              -2.2,
+              48.0
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nom": "Bourgogne",
+        "sol": "Calcaire et marnes",
+        "couleur": "#722f37"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              3.4,
+              47.9
+            ],
+            [
+              4.6,
+              47.9
+            ],
+            [
+              5.3,
+              47.6
+            ],
+            [
+              5.2,
+              46.6
+            ],
+            [
+              4.7,
+              46.3
+            ],
+            [
+              4.0,
+              46.5
+            ],
+            [
+              3.5,
+              47.2
+            ],
+            [
+              3.4,
+              47.9
             ]
           ]
         ]
@@ -438,36 +198,70 @@
       "properties": {
         "nom": "Jura",
         "sol": "Marnes et calcaire",
-        "couleur": "#7d7461",
-        "couleur_label": "#655d4c"
+        "couleur": "#c49a4a"
       },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
           [
             [
-              5.55,
-              47.35
+              5.2,
+              47.4
             ],
             [
-              6.05,
-              47.25
+              6.1,
+              47.3
             ],
             [
-              6.15,
-              46.75
+              6.2,
+              46.6
             ],
             [
-              5.85,
-              46.45
+              5.5,
+              46.5
             ],
             [
-              5.45,
-              46.75
+              5.2,
+              46.9
             ],
             [
-              5.55,
-              47.35
+              5.2,
+              47.4
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nom": "Beaujolais",
+        "sol": "Granit et schiste",
+        "couleur": "#b56576"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.35,
+              46.35
+            ],
+            [
+              4.9,
+              46.35
+            ],
+            [
+              4.9,
+              45.9
+            ],
+            [
+              4.4,
+              45.9
+            ],
+            [
+              4.35,
+              46.35
             ]
           ]
         ]
@@ -478,40 +272,78 @@
       "properties": {
         "nom": "Savoie",
         "sol": "Calcaire et éboulis",
-        "couleur": "#3e7c7b",
-        "couleur_label": "#326664"
+        "couleur": "#d3a94e"
       },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
           [
             [
-              5.75,
-              46.35
+              5.6,
+              46.4
             ],
             [
-              6.85,
-              46.35
+              7.0,
+              46.4
             ],
             [
-              7.05,
-              45.75
+              7.1,
+              45.6
             ],
             [
-              6.55,
-              45.25
+              6.4,
+              45.1
             ],
             [
-              5.85,
-              45.45
+              5.7,
+              45.5
             ],
             [
-              5.65,
-              45.95
+              5.6,
+              46.4
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nom": "Bordeaux",
+        "sol": "Graves, calcaire et argile",
+        "couleur": "#5c2129"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -1.3,
+              45.7
             ],
             [
-              5.75,
-              46.35
+              -0.4,
+              45.8
+            ],
+            [
+              0.1,
+              45.2
+            ],
+            [
+              -0.2,
+              44.4
+            ],
+            [
+              -1.1,
+              44.5
+            ],
+            [
+              -1.3,
+              45.1
+            ],
+            [
+              -1.3,
+              45.7
             ]
           ]
         ]
@@ -522,100 +354,47 @@
       "properties": {
         "nom": "Sud-Ouest",
         "sol": "Calcaire, argile et graves",
-        "couleur": "#8a9160",
-        "couleur_label": "#6f764c"
+        "couleur": "#a24b4b"
       },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
           [
             [
-              -1.35,
-              44.35
+              -1.8,
+              44.4
             ],
             [
-              -0.5,
-              44.55
+              -0.2,
+              44.4
             ],
             [
-              0.6,
-              44.65
-            ],
-            [
-              1.9,
-              44.35
-            ],
-            [
-              2.35,
-              43.85
-            ],
-            [
-              1.8,
-              43.35
-            ],
-            [
-              0.6,
-              43.15
-            ],
-            [
-              -0.7,
-              43.25
-            ],
-            [
-              -1.35,
-              43.65
-            ],
-            [
-              -1.35,
-              44.35
-            ]
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "nom": "Languedoc",
-        "sol": "Calcaire, schiste et galets",
-        "couleur": "#c2a878",
-        "couleur_label": "#a68c58"
-      },
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [
-          [
-            [
-              2.15,
-              43.65
-            ],
-            [
-              3.1,
-              43.75
-            ],
-            [
-              4.15,
-              43.75
-            ],
-            [
-              4.55,
-              43.45
-            ],
-            [
-              3.9,
-              43.15
-            ],
-            [
-              2.9,
-              43.15
+              0.8,
+              44.6
             ],
             [
               2.2,
-              43.3
+              44.2
             ],
             [
-              2.15,
-              43.65
+              2.4,
+              43.7
+            ],
+            [
+              1.4,
+              43.2
+            ],
+            [
+              -0.6,
+              43.2
+            ],
+            [
+              -1.8,
+              43.6
+            ],
+            [
+              -1.8,
+              44.4
             ]
           ]
         ]
@@ -624,38 +403,135 @@
     {
       "type": "Feature",
       "properties": {
-        "nom": "Roussillon",
-        "sol": "Schiste, granit et calcaire",
-        "couleur": "#96705a",
-        "couleur_label": "#7d5a47"
+        "nom": "Rhône",
+        "sol": "Granit au nord, galets et calcaire au sud",
+        "couleur": "#8e3b3b"
       },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
           [
             [
-              2.15,
-              42.85
+              4.4,
+              45.9
             ],
             [
-              3.15,
-              42.85
+              5.3,
+              45.7
+            ],
+            [
+              5.4,
+              44.8
+            ],
+            [
+              5.0,
+              43.9
+            ],
+            [
+              4.5,
+              43.7
+            ],
+            [
+              4.3,
+              44.6
+            ],
+            [
+              4.4,
+              45.9
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nom": "Languedoc-Roussillon",
+        "sol": "Calcaire, schiste et galets",
+        "couleur": "#722f37"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              2.0,
+              43.9
             ],
             [
               3.2,
-              42.35
+              43.9
             ],
             [
-              2.55,
-              42.25
+              4.5,
+              43.8
             ],
             [
-              2.05,
-              42.5
+              4.6,
+              43.3
             ],
             [
-              2.15,
-              42.85
+              3.4,
+              43.1
+            ],
+            [
+              3.2,
+              42.4
+            ],
+            [
+              2.3,
+              42.4
+            ],
+            [
+              1.9,
+              43.2
+            ],
+            [
+              2.0,
+              43.9
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nom": "Provence",
+        "sol": "Schiste et calcaire",
+        "couleur": "#c07a6a"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              5.0,
+              44.2
+            ],
+            [
+              6.2,
+              44.3
+            ],
+            [
+              7.0,
+              43.9
+            ],
+            [
+              6.9,
+              43.1
+            ],
+            [
+              5.6,
+              43.0
+            ],
+            [
+              4.9,
+              43.5
+            ],
+            [
+              5.0,
+              44.2
             ]
           ]
         ]
@@ -666,40 +542,39 @@
       "properties": {
         "nom": "Corse",
         "sol": "Granit et schiste",
-        "couleur": "#9b7e8c",
-        "couleur_label": "#826674"
+        "couleur": "#9b4a4a"
       },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
           [
             [
-              8.55,
-              43.05
+              8.6,
+              43.0
             ],
             [
-              9.55,
-              43.05
+              9.5,
+              43.0
             ],
             [
-              9.65,
-              42.25
+              9.6,
+              42.2
             ],
             [
-              9.35,
-              41.35
-            ],
-            [
-              8.75,
+              9.3,
               41.4
             ],
             [
-              8.5,
-              42.25
+              8.8,
+              41.4
             ],
             [
               8.55,
-              43.05
+              42.2
+            ],
+            [
+              8.6,
+              43.0
             ]
           ]
         ]
