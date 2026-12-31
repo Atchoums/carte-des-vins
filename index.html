@@ -550,6 +550,106 @@
         font-size: 0.78rem;
       }
     }
+
+    /* Style affiche « Carte des vins de France » : fond crème,
+       bleu nuit, régions en aplats de couleurs sourdes */
+    :root {
+      --bg: #efe9dc;
+      --surface: rgba(247, 242, 231, 0.94);
+      --border: rgba(20, 49, 63, 0.16);
+      --text: #14313f;
+      --muted: #6b7a72;
+      --accent: #b9822e;
+    }
+
+    #map { background: var(--bg); }
+
+    /* Réchauffe le fond de carte gris clair en ton crème d'affiche */
+    .leaflet-tile-pane {
+      filter: sepia(0.32) saturate(0.72) brightness(1.03) contrast(0.96);
+    }
+
+    .topbar { box-shadow: 0 8px 24px rgba(20, 49, 63, 0.18); }
+
+    .brand {
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 800;
+    }
+
+    .filter-btn { background: rgba(255, 255, 255, 0.45); }
+    .filter-btn:hover { background: rgba(255, 255, 255, 0.75); }
+    .filter-btn.active {
+      background: #14313f;
+      color: #f7f2e7;
+      border-color: #14313f;
+    }
+
+    .search { background: rgba(255, 255, 255, 0.55); }
+
+    .locate-btn, .terroirs-btn {
+      box-shadow: 0 8px 24px rgba(20, 49, 63, 0.2);
+    }
+    .terroirs-btn.active {
+      background: #14313f;
+      color: #f7f2e7;
+      border-color: #14313f;
+    }
+
+    .wine-cluster {
+      background: #14313f;
+      border-color: #d9a441;
+      color: #f7f2e7;
+    }
+
+    /* Nom de région en grandes capitales colorées, comme sur l'affiche */
+    .region-label {
+      background: transparent;
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      padding: 0;
+      text-shadow:
+        0 0 4px #f7f2e7, 0 0 4px #f7f2e7,
+        0 0 8px #f7f2e7, 0 1px 2px #f7f2e7;
+    }
+
+    /* Fiche crème et bleu nuit */
+    .sheet {
+      background: rgba(247, 242, 231, 0.97);
+      color: #14313f;
+      box-shadow: 0 14px 40px rgba(20, 49, 63, 0.3);
+    }
+    .sheet-handle { background: rgba(20, 49, 63, 0.25); }
+    .sheet-close {
+      background: rgba(20, 49, 63, 0.06);
+      border-color: rgba(20, 49, 63, 0.15);
+      color: #14313f;
+    }
+    .popup-title { color: #14313f; }
+    .popup-cuvee { color: #a06a1f; }
+    .popup-row strong { color: #14313f; }
+    .tag {
+      background: rgba(20, 49, 63, 0.06);
+      border-color: rgba(20, 49, 63, 0.1);
+      color: #14313f;
+    }
+    .jauge-segments span { background: rgba(20, 49, 63, 0.14); }
+    .jauge-segments span.plein { background: #b9822e; }
+
+    .leaflet-popup-content-wrapper, .leaflet-popup-tip {
+      background: #f7f2e7;
+      color: #14313f;
+    }
+    .leaflet-bar a {
+      background: #f7f2e7;
+      color: #14313f;
+      border-color: rgba(20, 49, 63, 0.16);
+    }
+    .leaflet-control-attribution {
+      background: rgba(247, 242, 231, 0.8) !important;
+      color: #6b7a72;
+    }
   </style>
 </head>
 <body>
@@ -621,12 +721,21 @@
 
     L.control.zoom({ position: "bottomright" }).addTo(map);
 
-    // Fond de carte en relief coloré Esri World Topo Map (gratuit, sans clé API)
-    // Fleuves en bleu, montagnes en relief ombré, plaines en vert.
+    // Fond de carte gris clair Esri (gratuit, sans clé API), réchauffé
+    // en crème par un filtre CSS, façon affiche. Les noms de villes
+    // sont dans un calque au-dessus des régions.
     // Attention à l'ordre des tuiles Esri : {z}/{y}/{x}, pas {z}/{x}/{y}.
-    L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}", {
-      attribution: 'Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ, TomTom, Intermap, iPC, USGS, FAO, NPS, NRCAN, GeoBase, Kadaster NL, Ordnance Survey, Esri Japan, METI, Esri China (Hong Kong), and the GIS User Community',
-      maxZoom: 19
+    L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
+      attribution: 'Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ',
+      maxZoom: 16
+    }).addTo(map);
+
+    map.createPane("labelsPane");
+    map.getPane("labelsPane").style.zIndex = 650;
+    map.getPane("labelsPane").style.pointerEvents = "none";
+    L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}", {
+      pane: "labelsPane",
+      maxZoom: 16
     }).addTo(map);
 
     // Regroupement des marqueurs proches (clustering) : au dézoom,
@@ -666,13 +775,14 @@
         terroirsLayer = L.geoJSON(geojson, {
           style: feature => ({
             color: feature.properties.couleur,
-            weight: 2,
-            dashArray: "6 5",
+            weight: 1.2,
+            opacity: 0.85,
             fillColor: feature.properties.couleur,
-            fillOpacity: 0.16
+            fillOpacity: 0.58
           }),
           onEachFeature: (feature, layer) => {
-            layer.bindTooltip(feature.properties.nom, {
+            layer.bindTooltip(
+              `<span style="color:${feature.properties.couleur_label || feature.properties.couleur}">${escapeHtml(feature.properties.nom)}</span>`, {
               permanent: true,
               direction: "center",
               className: "region-label"

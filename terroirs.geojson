@@ -6,7 +6,8 @@
       "properties": {
         "nom": "Champagne",
         "sol": "Craie et calcaire",
-        "couleur": "#93c5fd"
+        "couleur": "#d9a441",
+        "couleur_label": "#b9822e"
       },
       "geometry": {
         "type": "Polygon",
@@ -61,7 +62,8 @@
       "properties": {
         "nom": "Vallée de la Loire",
         "sol": "Calcaire, silex et granit selon les secteurs",
-        "couleur": "#38bdf8"
+        "couleur": "#4a6b84",
+        "couleur_label": "#3d5a70"
       },
       "geometry": {
         "type": "Polygon",
@@ -128,7 +130,8 @@
       "properties": {
         "nom": "Bourgogne",
         "sol": "Calcaire et marnes",
-        "couleur": "#e5c158"
+        "couleur": "#8e3b46",
+        "couleur_label": "#7c303c"
       },
       "geometry": {
         "type": "Polygon",
@@ -191,7 +194,8 @@
       "properties": {
         "nom": "Beaujolais",
         "sol": "Granit et schiste",
-        "couleur": "#f472b6"
+        "couleur": "#a26769",
+        "couleur_label": "#8c5457"
       },
       "geometry": {
         "type": "Polygon",
@@ -230,7 +234,8 @@
       "properties": {
         "nom": "Vallée du Rhône",
         "sol": "Granit au nord, galets et calcaire au sud",
-        "couleur": "#f97316"
+        "couleur": "#c96f4a",
+        "couleur_label": "#b25a36"
       },
       "geometry": {
         "type": "Polygon",
@@ -289,7 +294,8 @@
       "properties": {
         "nom": "Provence",
         "sol": "Schiste et calcaire",
-        "couleur": "#a78bfa"
+        "couleur": "#e0a184",
+        "couleur_label": "#c96a4a"
       },
       "geometry": {
         "type": "Polygon",
@@ -332,7 +338,8 @@
       "properties": {
         "nom": "Bordeaux",
         "sol": "Graves, calcaire et argile",
-        "couleur": "#9333ea"
+        "couleur": "#b56576",
+        "couleur_label": "#9d4f61"
       },
       "geometry": {
         "type": "Polygon",
@@ -383,7 +390,8 @@
       "properties": {
         "nom": "Alsace",
         "sol": "Granit, schiste, calcaire et grès selon les coteaux",
-        "couleur": "#22c55e"
+        "couleur": "#8a8378",
+        "couleur_label": "#6f695e"
       },
       "geometry": {
         "type": "Polygon",
@@ -430,7 +438,8 @@
       "properties": {
         "nom": "Jura",
         "sol": "Marnes et calcaire",
-        "couleur": "#14b8a6"
+        "couleur": "#7d7461",
+        "couleur_label": "#655d4c"
       },
       "geometry": {
         "type": "Polygon",
@@ -469,7 +478,8 @@
       "properties": {
         "nom": "Savoie",
         "sol": "Calcaire et éboulis",
-        "couleur": "#06b6d4"
+        "couleur": "#3e7c7b",
+        "couleur_label": "#326664"
       },
       "geometry": {
         "type": "Polygon",
@@ -512,7 +522,8 @@
       "properties": {
         "nom": "Sud-Ouest",
         "sol": "Calcaire, argile et graves",
-        "couleur": "#84cc16"
+        "couleur": "#8a9160",
+        "couleur_label": "#6f764c"
       },
       "geometry": {
         "type": "Polygon",
@@ -567,7 +578,8 @@
       "properties": {
         "nom": "Languedoc",
         "sol": "Calcaire, schiste et galets",
-        "couleur": "#e11d48"
+        "couleur": "#c2a878",
+        "couleur_label": "#a68c58"
       },
       "geometry": {
         "type": "Polygon",
@@ -614,7 +626,8 @@
       "properties": {
         "nom": "Roussillon",
         "sol": "Schiste, granit et calcaire",
-        "couleur": "#fb7185"
+        "couleur": "#96705a",
+        "couleur_label": "#7d5a47"
       },
       "geometry": {
         "type": "Polygon",
@@ -653,7 +666,8 @@
       "properties": {
         "nom": "Corse",
         "sol": "Granit et schiste",
-        "couleur": "#d946ef"
+        "couleur": "#9b7e8c",
+        "couleur_label": "#826674"
       },
       "geometry": {
         "type": "Polygon",
