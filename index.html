@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Ma Carte des Vins — Carnet de Dégustation</title>
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+  <style>
+    :root {
+      --bg: #0f1115;
+      --surface: rgba(24, 27, 34, 0.92);
+      --border: rgba(255, 255, 255, 0.1);
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #d4af37;
+
+      --rouge: #b91c1c;
+      --blanc: #e5c158;
+      --rose: #f472b6;
+      --effervescent: #93c5fd;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      height: 100dvh;
+      overflow: hidden;
+    }
+
+    #map {
+      width: 100%;
+      height: 100%;
+      background: var(--bg);
+    }
+
+    /* Bandeau supérieur */
+    .topbar {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      z-index: 1000;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 14px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      font-size: 1rem;
+      letter-spacing: 0.2px;
+    }
+
+    .brand span.count {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 400;
+      margin-left: 4px;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .filter-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .filter-btn.active {
+      background: var(--text);
+      color: #0f1115;
+      border-color: var(--text);
+      font-weight: 600;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    /* Personnalisation des pop-ups Leaflet en thème sombre */
+    .leaflet-popup-content-wrapper,
+    .leaflet-popup-tip {
+      background: #181b22;
+      color: var(--text);
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.6);
+    }
+
+    .leaflet-popup-content-wrapper {
+      border-radius: 12px;
+      padding: 2px;
+    }
+
+    .leaflet-popup-content {
+      margin: 12px 14px;
+      min-width: 220px;
+      line-height: 1.45;
+    }
+
+    .leaflet-container a.leaflet-popup-close-button {
+      color: var(--muted);
+      padding: 6px 8px 0 0;
+    }
+
+    .popup-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .popup-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .popup-cuvee {
+      font-size: 0.85rem;
+      color: var(--accent);
+      font-style: italic;
+    }
+
+    .popup-badge {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-weight: 600;
+      color: #0f1115;
+      white-space: nowrap;
+    }
+
+    .popup-appellation {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .popup-row {
+      font-size: 0.83rem;
+      margin-bottom: 5px;
+    }
+
+    .popup-row strong {
+      color: #d1d5db;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 4px;
+      margin-bottom: 6px;
+    }
+
+    .tag {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      color: #e5e7eb;
+    }
+
+    .popup-note {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    /* Ajustement des contrôles de zoom en bas à droite */
+    .leaflet-control-zoom {
+      border: 1px solid var(--border) !important;
+      border-radius: 10px !important;
+      overflow: hidden;
+    }
+
+    .leaflet-control-zoom a {
+      background: var(--surface) !important;
+      color: var(--text) !important;
+      border-color: var(--border) !important;
+    }
+
+    @media (max-width: 600px) {
+      .topbar {
+        top: 8px;
+        left: 8px;
+        right: 8px;
+        padding: 8px 10px;
+      }
+      .filters {
+        width: 100%;
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        padding-bottom: 2px;
+      }
+      .filter-btn {
+        white-space: nowrap;
+        padding: 5px 10px;
+        font-size: 0.78rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      🍷 Ma Carte des Vins
+      <span class="count" id="wine-count"></span>
+    </div>
+    <nav class="filters" id="filters">
+      <button class="filter-btn active" data-type="Tous">Tous</button>
+      <button class="filter-btn" data-type="Rouge">
+        <span class="dot" style="background: var(--rouge);"></span>Rouge
+      </button>
+      <button class="filter-btn" data-type="Blanc">
+        <span class="dot" style="background: var(--blanc);"></span>Blanc
+      </button>
+      <button class="filter-btn" data-type="Rosé">
+        <span class="dot" style="background: var(--rose);"></span>Rosé
+      </button>
+      <button class="filter-btn" data-type="Effervescent">
+        <span class="dot" style="background: var(--effervescent);"></span>Effervescent
+      </button>
+    </nav>
+  </header>
+
+  <div id="map"></div>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    // 1. Tes vins (à modifier/compléter au fil de tes dégustations)
+    const vins = [
+      {
+        nom: "Domaine Jean-Louis Chave",
+        cuvee: "Offerus",
+        appellation: "Saint-Joseph (Vallée du Rhône)",
+        type: "Rouge",
+        cepages: ["Syrah"],
+        profil: ["Épicé", "Fruits noirs", "Poivré"],
+        accord: "Magret de canard ou côte de bœuf",
+        millesime: 2022,
+        lat: 45.0695,
+        lng: 4.8286,
+        note: "Bel équilibre, tanins soyeux, très bon potentiel de garde."
+      },
+      {
+        nom: "Domaine Goisot",
+        cuvee: "Bourgogne Aligoté",
+        appellation: "Bourgogne Aligoté (Yonne)",
+        type: "Blanc",
+        cepages: ["Aligoté"],
+        profil: ["Vif", "Agrumes", "Minéral"],
+        accord: "Huîtres, fromage de chèvre frais ou gougères",
+        millesime: 2024,
+        lat: 47.7347,
+        lng: 3.6358,
+        note: "Belle tension et fraîcheur iodée, super à l'apéritif."
+      },
+      {
+        nom: "Château Minuty",
+        cuvee: "M de Minuty",
+        appellation: "Côtes de Provence",
+        type: "Rosé",
+        cepages: ["Grenache", "Cinsault", "Syrah"],
+        profil: ["Frais", "Pêche", "Gourmand"],
+        accord: "Salade niçoise ou poissons grillés",
+        millesime: 2024,
+        lat: 43.2584,
+        lng: 6.5975,
+        note: "Classique estival, très désaltérant et net."
+      },
+      {
+        nom: "Billecart-Salmon",
+        cuvee: "Brut Réserve",
+        appellation: "Champagne (Mareuil-sur-Aÿ)",
+        type: "Effervescent",
+        cepages: ["Pinot Meunier", "Pinot Noir", "Chardonnay"],
+        profil: ["Bulles fines", "Poire", "Brioché"],
+        accord: "Saint-Jacques poêlées ou apéritif",
+        millesime: "NV",
+        lat: 49.0489,
+        lng: 4.0414,
+        note: "Très grande finesse, finale persistante."
+      },
+      {
+        nom: "Domaine Jean Foillard",
+        cuvee: "Côte du Py",
+        appellation: "Morgon (Beaujolais)",
+        type: "Rouge",
+        cepages: ["Gamay"],
+        profil: ["Fruité", "Cerise", "Soyeux"],
+        accord: "Charcuterie lyonnaise ou volaille rôtie",
+        millesime: 2022,
+        lat: 46.1539,
+        lng: 4.6964,
+        note: "Un Gamay profond et élégant, un régal."
+      },
+      {
+        nom: "Domaine Vacheron",
+        cuvee: "Sancerre Blanc",
+        appellation: "Sancerre (Vallée de la Loire)",
+        type: "Blanc",
+        cepages: ["Sauvignon Blanc"],
+        profil: ["Tendu", "Fleurs blanches", "Silex"],
+        accord: "Crottin de Chavignol ou tartare de daurade",
+        millesime: 2023,
+        lat: 47.3316,
+        lng: 2.8388,
+        note: "Précis et salin, belle longueur en bouche."
+      }
+    ];
+
+    // 2. Couleurs associées à chaque type de vin
+    const typeColors = {
+      "Rouge": "#b91c1c",
+      "Blanc": "#e5c158",
+      "Rosé": "#f472b6",
+      "Effervescent": "#93c5fd"
+    };
+
+    // 3. Initialisation de la carte centrée sur la France
+    const map = L.map("map", {
+      zoomControl: false
+    }).setView([46.6, 2.5], 6);
+
+    L.control.zoom({ position: "bottomright" }).addTo(map);
+
+    // Fond de carte sombre CartoDB Dark Matter
+    L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a> &copy; <a href="https://carto.com/">CARTO</a>',
+      subdomains: "abcd",
+      maxZoom: 19
+    }).addTo(map);
+
+    const markersLayer = L.layerGroup().addTo(map);
+    const wineCountEl = document.getElementById("wine-count");
+
+    // 4. Fonction d'affichage des marqueurs selon le filtre
+    function renderMarkers(filterType = "Tous") {
+      markersLayer.clearLayers();
+
+      const filtered = filterType === "Tous"
+        ? vins
+        : vins.filter(v => v.type === filterType);
+
+      wineCountEl.textContent = `(${filtered.length})`;
+
+      filtered.forEach(vin => {
+        const color = typeColors[vin.type] || "#ffffff";
+        const badgeTextColor = vin.type === "Rouge" ? "#ffffff" : "#0f1115";
+
+        const marker = L.circleMarker([vin.lat, vin.lng], {
+          radius: 9,
+          fillColor: color,
+          color: "#ffffff",
+          weight: 2,
+          opacity: 0.9,
+          fillOpacity: 0.92
+        });
+
+        const tagsHtml = vin.profil.map(p => `<span class="tag">${p}</span>`).join("");
+
+        const popupHtml = `
+          <div class="popup-header">
+            <div>
+              <div class="popup-title">${vin.nom}</div>
+              <div class="popup-cuvee">${vin.cuvee} · ${vin.millesime}</div>
+            </div>
+            <span class="popup-badge" style="background:${color}; color:${badgeTextColor};">
+              ${vin.type}
+            </span>
+          </div>
+          <div class="popup-appellation">📍 ${vin.appellation}</div>
+          <div class="popup-row"><strong>Cépage(s) :</strong> ${vin.cepages.join(", ")}</div>
+          <div class="popup-row"><strong>Profil :</strong></div>
+          <div class="tags">${tagsHtml}</div>
+          <div class="popup-row"><strong>Accord :</strong> ${vin.accord}</div>
+          ${vin.note ? `<div class="popup-note">« ${vin.note} »</div>` : ""}
+        `;
+
+        marker.bindPopup(popupHtml);
+        marker.addTo(markersLayer);
+      });
+    }
+
+    // 5. Gestion des boutons de filtre
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderMarkers(btn.dataset.type);
+      });
+    });
+
+    // Affichage initial
+    renderMarkers("Tous");
+  </script>
+</body>
+</html>
