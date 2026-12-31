@@ -377,11 +377,18 @@
 
     L.control.zoom({ position: "bottomright" }).addTo(map);
 
-    // Fond de carte sombre CartoDB Dark Matter
-    L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a> &copy; <a href="https://carto.com/">CARTO</a>',
-      subdomains: "abcd",
-      maxZoom: 19
+    // Fond de carte sombre Esri Dark Gray Canvas (gratuit, sans clé API)
+    // Esri sert le fond et les noms de lieux en deux couches à superposer.
+    // Attention à l'ordre des tuiles Esri : {z}/{y}/{x}, pas {z}/{x}/{y}.
+    L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
+      attribution: 'Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ',
+      maxZoom: 19,
+      maxNativeZoom: 16
+    }).addTo(map);
+
+    L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}", {
+      maxZoom: 19,
+      maxNativeZoom: 16
     }).addTo(map);
 
     const markersLayer = L.layerGroup().addTo(map);
