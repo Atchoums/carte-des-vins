@@ -7,6 +7,8 @@
 
   <!-- Leaflet CSS -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
 
   <style>
     :root {
@@ -116,6 +118,208 @@
       height: 9px;
       border-radius: 50%;
       display: inline-block;
+    }
+
+    /* Recherche instantanée (cépage, région, domaine...) */
+    .search {
+      order: 3;
+      flex: 1 1 100%;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 12px;
+    }
+
+    .search input {
+      flex: 1;
+      min-width: 0;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text);
+      font-size: 0.9rem;
+      font-family: inherit;
+    }
+
+    .search input::placeholder {
+      color: var(--muted);
+    }
+
+    .search-clear {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1;
+      cursor: pointer;
+      padding: 2px;
+    }
+
+    .search.has-text .search-clear {
+      display: block;
+    }
+
+    /* Marqueurs et groupes (clustering) */
+    .wine-dot {
+      display: block;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 2px solid #ffffff;
+      box-shadow: 0 1px 5px rgba(0, 0, 0, 0.55);
+    }
+
+    .wine-cluster {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(24, 27, 34, 0.92);
+      border: 2px solid var(--accent);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.85rem;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Bouton « Autour de moi » */
+    .locate-btn {
+      position: fixed;
+      left: 12px;
+      bottom: 28px;
+      z-index: 1000;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--surface);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .locate-btn:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    /* Message quand aucun vin ne correspond */
+    .empty-msg {
+      position: fixed;
+      left: 50%;
+      bottom: 88px;
+      transform: translateX(-50%);
+      z-index: 1000;
+      display: none;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-size: 0.85rem;
+      white-space: nowrap;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .empty-msg.visible {
+      display: block;
+    }
+
+    /* Fiche du vin : tiroir du bas sur mobile, panneau latéral sur écran large */
+    .sheet {
+      position: fixed;
+      left: 8px;
+      right: 8px;
+      bottom: 8px;
+      z-index: 1100;
+      max-height: 58dvh;
+      overflow-y: auto;
+      background: rgba(24, 27, 34, 0.97);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 10px 18px 18px;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.6);
+      transform: translateY(calc(100% + 24px));
+      transition: transform 0.32s ease;
+      line-height: 1.45;
+    }
+
+    .sheet.open {
+      transform: translateY(0);
+    }
+
+    .sheet-handle {
+      width: 44px;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.28);
+      margin: 2px auto 12px;
+    }
+
+    .sheet-close {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      font-size: 1rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .sheet .popup-title {
+      font-size: 1.15rem;
+      padding-right: 36px;
+    }
+
+    .sheet .popup-cuvee {
+      font-size: 0.95rem;
+    }
+
+    .sheet .popup-row,
+    .sheet .popup-appellation {
+      font-size: 0.92rem;
+    }
+
+    .sheet .popup-note {
+      font-size: 0.9rem;
+    }
+
+    @media (min-width: 761px) {
+      .sheet {
+        left: auto;
+        right: 16px;
+        bottom: 16px;
+        width: 370px;
+        max-height: calc(100dvh - 190px);
+      }
+      .search {
+        order: 2;
+        flex: 1 1 220px;
+        max-width: 340px;
+      }
+      .filters {
+        order: 3;
+      }
     }
 
     /* Personnalisation des pop-ups Leaflet en thème sombre */
@@ -273,12 +477,31 @@
         <span class="dot" style="background: var(--effervescent);"></span>Effervescent
       </button>
     </nav>
+    <label class="search" id="search-box">
+      <span aria-hidden="true">🔎</span>
+      <input type="search" id="search-input" list="search-suggestions"
+             placeholder="Syrah, Aligoté, Yonne, un domaine…"
+             autocomplete="off" autocapitalize="off" spellcheck="false"
+             aria-label="Rechercher un vin, un cépage ou une région" />
+      <datalist id="search-suggestions"></datalist>
+      <button type="button" class="search-clear" id="search-clear" aria-label="Effacer la recherche">✕</button>
+    </label>
   </header>
 
   <div id="map"></div>
 
+  <button type="button" class="locate-btn" id="locate-btn">◎ Autour de moi</button>
+  <div class="empty-msg" id="empty-msg">Aucun vin ne correspond à ta recherche 🍷</div>
+
+  <section class="sheet" id="sheet" aria-hidden="true">
+    <div class="sheet-handle"></div>
+    <button type="button" class="sheet-close" id="sheet-close" aria-label="Fermer la fiche">✕</button>
+    <div id="sheet-content"></div>
+  </section>
+
   <!-- Leaflet JS -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
   <script>
     // 1. Tes vins : ils vivent maintenant dans le fichier vins.json,
     // à côté de cette page. Pour ajouter une dégustation, ajoute une
@@ -308,64 +531,208 @@
       maxZoom: 19
     }).addTo(map);
 
-    const markersLayer = L.layerGroup().addTo(map);
-    const wineCountEl = document.getElementById("wine-count");
+    // Regroupement des marqueurs proches (clustering) : au dézoom,
+    // les vins d'une même région se regroupent en une pastille chiffrée.
+    const markersLayer = L.markerClusterGroup({
+      showCoverageOnHover: false,
+      maxClusterRadius: 55,
+      spiderfyOnMaxZoom: true,
+      iconCreateFunction: cluster => L.divIcon({
+        html: `<span class="wine-cluster">${cluster.getChildCount()}</span>`,
+        className: "",
+        iconSize: [38, 38]
+      })
+    }).addTo(map);
 
-    // 4. Fonction d'affichage des marqueurs selon le filtre
-    function renderMarkers(filterType = "Tous") {
+    const wineCountEl = document.getElementById("wine-count");
+    const searchBoxEl = document.getElementById("search-box");
+    const searchInputEl = document.getElementById("search-input");
+    const sheetEl = document.getElementById("sheet");
+    const sheetContentEl = document.getElementById("sheet-content");
+    const emptyMsgEl = document.getElementById("empty-msg");
+
+    // État des filtres : couleur (boutons) + texte libre, combinables
+    let currentType = "Tous";
+    let currentQuery = "";
+
+    // Recherche insensible aux accents et à la casse ("aligote" trouve "Aligoté")
+    function normalizeText(text) {
+      return String(text || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase();
+    }
+
+    function wineMatchesQuery(vin, query) {
+      if (!query) return true;
+      const haystack = normalizeText([
+        vin.nom, vin.cuvee, vin.appellation, vin.type, vin.millesime,
+        (vin.cepages || []).join(" "),
+        (vin.profil || []).join(" "),
+        vin.accord, vin.note
+      ].join(" "));
+      return normalizeText(query).split(/\s+/).filter(Boolean)
+        .every(word => haystack.includes(word));
+    }
+
+    function escapeHtml(text) {
+      return String(text ?? "").replace(/[&<>"']/g, c => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[c]));
+    }
+
+    // Fiche du vin : tiroir du bas sur mobile, panneau latéral sur écran large
+    function openSheet(vin) {
+      const color = typeColors[vin.type] || "#ffffff";
+      const badgeTextColor = vin.type === "Rouge" ? "#ffffff" : "#0f1115";
+      const tagsHtml = (vin.profil || [])
+        .map(p => `<span class="tag">${escapeHtml(p)}</span>`).join("");
+
+      sheetContentEl.innerHTML = `
+        <div class="popup-header">
+          <div>
+            <div class="popup-title">${escapeHtml(vin.nom)}</div>
+            <div class="popup-cuvee">${escapeHtml(vin.cuvee)} · ${escapeHtml(vin.millesime)}</div>
+          </div>
+          <span class="popup-badge" style="background:${color}; color:${badgeTextColor};">
+            ${escapeHtml(vin.type)}
+          </span>
+        </div>
+        <div class="popup-appellation">📍 ${escapeHtml(vin.appellation)}</div>
+        <div class="popup-row"><strong>Cépage(s) :</strong> ${escapeHtml((vin.cepages || []).join(", "))}</div>
+        <div class="popup-row"><strong>Profil :</strong></div>
+        <div class="tags">${tagsHtml}</div>
+        <div class="popup-row"><strong>Accord :</strong> ${escapeHtml(vin.accord)}</div>
+        ${vin.note ? `<div class="popup-note">« ${escapeHtml(vin.note)} »</div>` : ""}
+      `;
+      sheetEl.classList.add("open");
+      sheetEl.setAttribute("aria-hidden", "false");
+      sheetEl.scrollTop = 0;
+    }
+
+    function closeSheet() {
+      sheetEl.classList.remove("open");
+      sheetEl.setAttribute("aria-hidden", "true");
+    }
+
+    document.getElementById("sheet-close").addEventListener("click", closeSheet);
+    map.on("click", closeSheet);
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") closeSheet();
+    });
+
+    // Suggestions de recherche : cépages, appellations et régions présents dans vins.json
+    function fillSearchSuggestions() {
+      const suggestions = new Set();
+      vins.forEach(vin => {
+        (vin.cepages || []).forEach(c => suggestions.add(c));
+        if (vin.appellation) {
+          suggestions.add(vin.appellation.replace(/\s*\(.*\)\s*$/, ""));
+          const region = vin.appellation.match(/\(([^)]+)\)/);
+          if (region) suggestions.add(region[1]);
+        }
+        if (vin.nom) suggestions.add(vin.nom);
+      });
+      document.getElementById("search-suggestions").innerHTML =
+        [...suggestions].sort()
+          .map(value => `<option value="${escapeHtml(value)}"></option>`).join("");
+    }
+
+    // 4. Affichage des marqueurs selon la couleur choisie ET la recherche
+    function renderMarkers() {
       markersLayer.clearLayers();
 
-      const filtered = filterType === "Tous"
-        ? vins
-        : vins.filter(v => v.type === filterType);
+      const filtered = vins.filter(vin =>
+        (currentType === "Tous" || vin.type === currentType) &&
+        wineMatchesQuery(vin, currentQuery)
+      );
 
       wineCountEl.textContent = `(${filtered.length})`;
+      emptyMsgEl.classList.toggle("visible", filtered.length === 0);
 
       filtered.forEach(vin => {
         const color = typeColors[vin.type] || "#ffffff";
-        const badgeTextColor = vin.type === "Rouge" ? "#ffffff" : "#0f1115";
-
-        const marker = L.circleMarker([vin.lat, vin.lng], {
-          radius: 9,
-          fillColor: color,
-          color: "#ffffff",
-          weight: 2,
-          opacity: 0.9,
-          fillOpacity: 0.92
+        const marker = L.marker([vin.lat, vin.lng], {
+          title: vin.nom,
+          icon: L.divIcon({
+            html: `<span class="wine-dot" style="background:${color}"></span>`,
+            className: "",
+            iconSize: [20, 20],
+            iconAnchor: [10, 10]
+          })
         });
-
-        const tagsHtml = (vin.profil || []).map(p => `<span class="tag">${p}</span>`).join("");
-
-        const popupHtml = `
-          <div class="popup-header">
-            <div>
-              <div class="popup-title">${vin.nom}</div>
-              <div class="popup-cuvee">${vin.cuvee} · ${vin.millesime}</div>
-            </div>
-            <span class="popup-badge" style="background:${color}; color:${badgeTextColor};">
-              ${vin.type}
-            </span>
-          </div>
-          <div class="popup-appellation">📍 ${vin.appellation}</div>
-          <div class="popup-row"><strong>Cépage(s) :</strong> ${(vin.cepages || []).join(", ")}</div>
-          <div class="popup-row"><strong>Profil :</strong></div>
-          <div class="tags">${tagsHtml}</div>
-          <div class="popup-row"><strong>Accord :</strong> ${vin.accord}</div>
-          ${vin.note ? `<div class="popup-note">« ${vin.note} »</div>` : ""}
-        `;
-
-        marker.bindPopup(popupHtml);
+        marker.on("click", () => openSheet(vin));
         marker.addTo(markersLayer);
       });
     }
 
-    // 5. Gestion des boutons de filtre
+    // 5. Boutons de filtre par couleur
     document.querySelectorAll(".filter-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
-        renderMarkers(btn.dataset.type);
+        currentType = btn.dataset.type;
+        renderMarkers();
       });
+    });
+
+    // Recherche instantanée, combinée au filtre couleur
+    searchInputEl.addEventListener("input", () => {
+      currentQuery = searchInputEl.value.trim();
+      searchBoxEl.classList.toggle("has-text", currentQuery.length > 0);
+      renderMarkers();
+    });
+
+    document.getElementById("search-clear").addEventListener("click", () => {
+      searchInputEl.value = "";
+      currentQuery = "";
+      searchBoxEl.classList.remove("has-text");
+      renderMarkers();
+      searchInputEl.focus();
+    });
+
+    // Bouton « Autour de moi » : centre la carte sur ta position
+    const locateBtnEl = document.getElementById("locate-btn");
+    let userMarker = null;
+    let userAccuracyCircle = null;
+
+    locateBtnEl.addEventListener("click", () => {
+      if (!navigator.geolocation) {
+        locateBtnEl.textContent = "◎ Position indisponible";
+        return;
+      }
+      locateBtnEl.disabled = true;
+      locateBtnEl.textContent = "◎ Recherche de ta position…";
+      navigator.geolocation.getCurrentPosition(
+        position => {
+          const { latitude, longitude, accuracy } = position.coords;
+          if (userMarker) map.removeLayer(userMarker);
+          if (userAccuracyCircle) map.removeLayer(userAccuracyCircle);
+          userAccuracyCircle = L.circle([latitude, longitude], {
+            radius: accuracy,
+            color: "#2563eb",
+            weight: 1,
+            fillColor: "#2563eb",
+            fillOpacity: 0.12
+          }).addTo(map);
+          userMarker = L.circleMarker([latitude, longitude], {
+            radius: 8,
+            fillColor: "#2563eb",
+            color: "#ffffff",
+            weight: 3,
+            fillOpacity: 1
+          }).addTo(map).bindPopup("Tu es ici");
+          map.flyTo([latitude, longitude], Math.max(map.getZoom(), 11));
+          locateBtnEl.disabled = false;
+          locateBtnEl.textContent = "◎ Autour de moi";
+        },
+        () => {
+          locateBtnEl.disabled = false;
+          locateBtnEl.textContent = "◎ Position refusée ou introuvable";
+          setTimeout(() => { locateBtnEl.textContent = "◎ Autour de moi"; }, 3500);
+        },
+        { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }
+      );
     });
 
     // 6. Chargement des vins depuis vins.json, puis affichage initial
@@ -376,7 +743,8 @@
       })
       .then(data => {
         vins = data;
-        renderMarkers("Tous");
+        fillSearchSuggestions();
+        renderMarkers();
       })
       .catch(error => {
         console.error("Impossible de charger vins.json :", error);
