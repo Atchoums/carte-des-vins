@@ -286,14 +286,16 @@
       cursor: pointer;
     }
 
-    /* Réserve la place de la croix ✕ en haut à droite :
-       le badge du type (ROUGE, EFFERVESCENT...) ne passe plus dessous */
+    /* Le badge du type passe sous la cuvée, à gauche :
+       la croix ✕ reste seule en haut à droite, sans aucun chevauchement */
     .sheet .popup-header {
+      flex-direction: column;
+      align-items: flex-start;
       padding-right: 44px;
     }
 
     .sheet .popup-badge {
-      margin-top: 3px;
+      margin-top: 2px;
       flex-shrink: 0;
     }
 
