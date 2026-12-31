@@ -216,6 +216,54 @@
       cursor: wait;
     }
 
+    /* Bouton « Terroirs » : calques des grandes régions viticoles */
+    .terroirs-btn {
+      position: fixed;
+      left: 12px;
+      bottom: 82px;
+      z-index: 1000;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--surface);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .terroirs-btn.active {
+      background: var(--accent);
+      color: #0f1115;
+      border-color: var(--accent);
+    }
+
+    /* Nom de la région écrit sur son contour */
+    .region-label {
+      background: rgba(15, 17, 21, 0.72);
+      border: none;
+      box-shadow: none;
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .region-label::before {
+      display: none;
+    }
+
     /* Message quand aucun vin ne correspond */
     .empty-msg {
       position: fixed;
@@ -502,6 +550,7 @@
 
   <div id="map"></div>
 
+  <button type="button" class="terroirs-btn active" id="terroirs-btn" aria-pressed="true">⛰ Terroirs</button>
   <button type="button" class="locate-btn" id="locate-btn">◎ Autour de moi</button>
   <div class="empty-msg" id="empty-msg">Aucun vin ne correspond à ta recherche 🍷</div>
 
@@ -556,6 +605,57 @@
       })
     }).addTo(map);
 
+    // Calques de terroirs : contours simplifiés des grandes régions
+    // viticoles (terroirs.geojson), en transparence, activables au bouton.
+    const terroirsBtnEl = document.getElementById("terroirs-btn");
+    let terroirsLayer = null;
+    let terroirsVisible = true;
+
+    function setTerroirsVisible(visible) {
+      terroirsVisible = visible;
+      terroirsBtnEl.classList.toggle("active", visible);
+      terroirsBtnEl.setAttribute("aria-pressed", String(visible));
+      if (!terroirsLayer) return;
+      if (visible) terroirsLayer.addTo(map);
+      else map.removeLayer(terroirsLayer);
+    }
+
+    fetch("terroirs.geojson", { cache: "no-cache" })
+      .then(response => {
+        if (!response.ok) throw new Error("terroirs.geojson introuvable");
+        return response.json();
+      })
+      .then(geojson => {
+        terroirsLayer = L.geoJSON(geojson, {
+          style: feature => ({
+            color: feature.properties.couleur,
+            weight: 2,
+            dashArray: "6 5",
+            fillColor: feature.properties.couleur,
+            fillOpacity: 0.16
+          }),
+          onEachFeature: (feature, layer) => {
+            layer.bindTooltip(feature.properties.nom, {
+              permanent: true,
+              direction: "center",
+              className: "region-label"
+            });
+            layer.bindPopup(
+              `<strong>${escapeHtml(feature.properties.nom)}</strong><br>` +
+              `Sol dominant : ${escapeHtml(feature.properties.sol)}`
+            );
+          }
+        });
+        if (terroirsVisible) terroirsLayer.addTo(map);
+        markersLayer.bringToFront();
+      })
+      .catch(() => {
+        terroirsBtnEl.disabled = true;
+        terroirsBtnEl.textContent = "⛰ Terroirs indisponibles";
+      });
+
+    terroirsBtnEl.addEventListener("click", () => setTerroirsVisible(!terroirsVisible));
+
     const wineCountEl = document.getElementById("wine-count");
     const searchBoxEl = document.getElementById("search-box");
     const searchInputEl = document.getElementById("search-input");
@@ -578,7 +678,7 @@
     function wineMatchesQuery(vin, query) {
       if (!query) return true;
       const haystack = normalizeText([
-        vin.nom, vin.cuvee, vin.appellation, vin.type, vin.millesime,
+        vin.nom, vin.cuvee, vin.appellation, vin.region, vin.sol, vin.type, vin.millesime,
         (vin.cepages || []).join(" "),
         (vin.profil || []).join(" "),
         vin.accord, vin.note
@@ -611,6 +711,7 @@
           </span>
         </div>
         <div class="popup-appellation">📍 ${escapeHtml(vin.appellation)}</div>
+        ${vin.sol ? `<div class="popup-row"><strong>Sol dominant :</strong> ${escapeHtml(vin.sol)}${vin.region ? ` · ${escapeHtml(vin.region)}` : ""}</div>` : ""}
         <div class="popup-row"><strong>Cépage(s) :</strong> ${escapeHtml((vin.cepages || []).join(", "))}</div>
         <div class="popup-row"><strong>Profil :</strong></div>
         <div class="tags">${tagsHtml}</div>
@@ -644,6 +745,8 @@
           if (region) suggestions.add(region[1]);
         }
         if (vin.nom) suggestions.add(vin.nom);
+        if (vin.region) suggestions.add(vin.region);
+        if (vin.sol) suggestions.add(vin.sol);
       });
       document.getElementById("search-suggestions").innerHTML =
         [...suggestions].sort()

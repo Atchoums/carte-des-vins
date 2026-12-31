@@ -3,6 +3,8 @@
     "nom": "Domaine Jean-Louis Chave",
     "cuvee": "Offerus",
     "appellation": "Saint-Joseph (Vallée du Rhône)",
+    "region": "Vallée du Rhône",
+    "sol": "Granit",
     "type": "Rouge",
     "cepages": [
       "Syrah"
@@ -22,6 +24,8 @@
     "nom": "Domaine Goisot",
     "cuvee": "Bourgogne Aligoté",
     "appellation": "Bourgogne Aligoté (Yonne)",
+    "region": "Bourgogne",
+    "sol": "Calcaire kimméridgien",
     "type": "Blanc",
     "cepages": [
       "Aligoté"
@@ -41,6 +45,8 @@
     "nom": "Château Minuty",
     "cuvee": "M de Minuty",
     "appellation": "Côtes de Provence",
+    "region": "Provence",
+    "sol": "Schiste",
     "type": "Rosé",
     "cepages": [
       "Grenache",
@@ -62,6 +68,8 @@
     "nom": "Billecart-Salmon",
     "cuvee": "Brut Réserve",
     "appellation": "Champagne (Mareuil-sur-Aÿ)",
+    "region": "Champagne",
+    "sol": "Craie",
     "type": "Effervescent",
     "cepages": [
       "Pinot Meunier",
@@ -83,6 +91,8 @@
     "nom": "Domaine Jean Foillard",
     "cuvee": "Côte du Py",
     "appellation": "Morgon (Beaujolais)",
+    "region": "Beaujolais",
+    "sol": "Granit et schiste",
     "type": "Rouge",
     "cepages": [
       "Gamay"
@@ -102,6 +112,8 @@
     "nom": "Domaine Vacheron",
     "cuvee": "Sancerre Blanc",
     "appellation": "Sancerre (Vallée de la Loire)",
+    "region": "Vallée de la Loire",
+    "sol": "Silex et calcaire",
     "type": "Blanc",
     "cepages": [
       "Sauvignon Blanc"
@@ -121,6 +133,8 @@
     "nom": "Domaine de la Pépière",
     "cuvee": "Briords",
     "appellation": "Muscadet Sèvre et Maine sur Lie (Pays Nantais)",
+    "region": "Vallée de la Loire",
+    "sol": "Granit",
     "type": "Blanc",
     "cepages": [
       "Melon de Bourgogne"
