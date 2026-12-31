@@ -377,18 +377,12 @@
 
     L.control.zoom({ position: "bottomright" }).addTo(map);
 
-    // Fond de carte sombre Esri Dark Gray Canvas (gratuit, sans clé API)
-    // Esri sert le fond et les noms de lieux en deux couches à superposer.
+    // Fond de carte en relief coloré Esri World Topo Map (gratuit, sans clé API)
+    // Fleuves en bleu, montagnes en relief ombré, plaines en vert.
     // Attention à l'ordre des tuiles Esri : {z}/{y}/{x}, pas {z}/{x}/{y}.
-    L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
-      attribution: 'Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ',
-      maxZoom: 19,
-      maxNativeZoom: 16
-    }).addTo(map);
-
-    L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}", {
-      maxZoom: 19,
-      maxNativeZoom: 16
+    L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}", {
+      attribution: 'Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ, TomTom, Intermap, iPC, USGS, FAO, NPS, NRCAN, GeoBase, Kadaster NL, Ordnance Survey, Esri Japan, METI, Esri China (Hong Kong), and the GIS User Community',
+      maxZoom: 19
     }).addTo(map);
 
     const markersLayer = L.layerGroup().addTo(map);
