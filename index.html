@@ -280,87 +280,10 @@
   <!-- Leaflet JS -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script>
-    // 1. Tes vins (à modifier/compléter au fil de tes dégustations)
-    const vins = [
-      {
-        nom: "Domaine Jean-Louis Chave",
-        cuvee: "Offerus",
-        appellation: "Saint-Joseph (Vallée du Rhône)",
-        type: "Rouge",
-        cepages: ["Syrah"],
-        profil: ["Épicé", "Fruits noirs", "Poivré"],
-        accord: "Magret de canard ou côte de bœuf",
-        millesime: 2022,
-        lat: 45.0695,
-        lng: 4.8286,
-        note: "Bel équilibre, tanins soyeux, très bon potentiel de garde."
-      },
-      {
-        nom: "Domaine Goisot",
-        cuvee: "Bourgogne Aligoté",
-        appellation: "Bourgogne Aligoté (Yonne)",
-        type: "Blanc",
-        cepages: ["Aligoté"],
-        profil: ["Vif", "Agrumes", "Minéral"],
-        accord: "Huîtres, fromage de chèvre frais ou gougères",
-        millesime: 2024,
-        lat: 47.7347,
-        lng: 3.6358,
-        note: "Belle tension et fraîcheur iodée, super à l'apéritif."
-      },
-      {
-        nom: "Château Minuty",
-        cuvee: "M de Minuty",
-        appellation: "Côtes de Provence",
-        type: "Rosé",
-        cepages: ["Grenache", "Cinsault", "Syrah"],
-        profil: ["Frais", "Pêche", "Gourmand"],
-        accord: "Salade niçoise ou poissons grillés",
-        millesime: 2024,
-        lat: 43.2584,
-        lng: 6.5975,
-        note: "Classique estival, très désaltérant et net."
-      },
-      {
-        nom: "Billecart-Salmon",
-        cuvee: "Brut Réserve",
-        appellation: "Champagne (Mareuil-sur-Aÿ)",
-        type: "Effervescent",
-        cepages: ["Pinot Meunier", "Pinot Noir", "Chardonnay"],
-        profil: ["Bulles fines", "Poire", "Brioché"],
-        accord: "Saint-Jacques poêlées ou apéritif",
-        millesime: "NV",
-        lat: 49.0489,
-        lng: 4.0414,
-        note: "Très grande finesse, finale persistante."
-      },
-      {
-        nom: "Domaine Jean Foillard",
-        cuvee: "Côte du Py",
-        appellation: "Morgon (Beaujolais)",
-        type: "Rouge",
-        cepages: ["Gamay"],
-        profil: ["Fruité", "Cerise", "Soyeux"],
-        accord: "Charcuterie lyonnaise ou volaille rôtie",
-        millesime: 2022,
-        lat: 46.1539,
-        lng: 4.6964,
-        note: "Un Gamay profond et élégant, un régal."
-      },
-      {
-        nom: "Domaine Vacheron",
-        cuvee: "Sancerre Blanc",
-        appellation: "Sancerre (Vallée de la Loire)",
-        type: "Blanc",
-        cepages: ["Sauvignon Blanc"],
-        profil: ["Tendu", "Fleurs blanches", "Silex"],
-        accord: "Crottin de Chavignol ou tartare de daurade",
-        millesime: 2023,
-        lat: 47.3316,
-        lng: 2.8388,
-        note: "Précis et salin, belle longueur en bouche."
-      }
-    ];
+    // 1. Tes vins : ils vivent maintenant dans le fichier vins.json,
+    // à côté de cette page. Pour ajouter une dégustation, ajoute une
+    // entrée dans vins.json, sans toucher à ce fichier.
+    let vins = [];
 
     // 2. Couleurs associées à chaque type de vin
     const typeColors = {
@@ -411,7 +334,7 @@
           fillOpacity: 0.92
         });
 
-        const tagsHtml = vin.profil.map(p => `<span class="tag">${p}</span>`).join("");
+        const tagsHtml = (vin.profil || []).map(p => `<span class="tag">${p}</span>`).join("");
 
         const popupHtml = `
           <div class="popup-header">
@@ -424,7 +347,7 @@
             </span>
           </div>
           <div class="popup-appellation">📍 ${vin.appellation}</div>
-          <div class="popup-row"><strong>Cépage(s) :</strong> ${vin.cepages.join(", ")}</div>
+          <div class="popup-row"><strong>Cépage(s) :</strong> ${(vin.cepages || []).join(", ")}</div>
           <div class="popup-row"><strong>Profil :</strong></div>
           <div class="tags">${tagsHtml}</div>
           <div class="popup-row"><strong>Accord :</strong> ${vin.accord}</div>
@@ -445,8 +368,20 @@
       });
     });
 
-    // Affichage initial
-    renderMarkers("Tous");
+    // 6. Chargement des vins depuis vins.json, puis affichage initial
+    fetch("vins.json", { cache: "no-cache" })
+      .then(response => {
+        if (!response.ok) throw new Error("vins.json introuvable (" + response.status + ")");
+        return response.json();
+      })
+      .then(data => {
+        vins = data;
+        renderMarkers("Tous");
+      })
+      .catch(error => {
+        console.error("Impossible de charger vins.json :", error);
+        wineCountEl.textContent = "(0)";
+      });
   </script>
 </body>
 </html>

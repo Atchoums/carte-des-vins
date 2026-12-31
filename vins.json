@@ -1,0 +1,121 @@
+[
+  {
+    "nom": "Domaine Jean-Louis Chave",
+    "cuvee": "Offerus",
+    "appellation": "Saint-Joseph (Vallée du Rhône)",
+    "type": "Rouge",
+    "cepages": [
+      "Syrah"
+    ],
+    "profil": [
+      "Épicé",
+      "Fruits noirs",
+      "Poivré"
+    ],
+    "accord": "Magret de canard ou côte de bœuf",
+    "millesime": 2022,
+    "lat": 45.0695,
+    "lng": 4.8286,
+    "note": "Bel équilibre, tanins soyeux, très bon potentiel de garde."
+  },
+  {
+    "nom": "Domaine Goisot",
+    "cuvee": "Bourgogne Aligoté",
+    "appellation": "Bourgogne Aligoté (Yonne)",
+    "type": "Blanc",
+    "cepages": [
+      "Aligoté"
+    ],
+    "profil": [
+      "Vif",
+      "Agrumes",
+      "Minéral"
+    ],
+    "accord": "Huîtres, fromage de chèvre frais ou gougères",
+    "millesime": 2024,
+    "lat": 47.7347,
+    "lng": 3.6358,
+    "note": "Belle tension et fraîcheur iodée, super à l'apéritif."
+  },
+  {
+    "nom": "Château Minuty",
+    "cuvee": "M de Minuty",
+    "appellation": "Côtes de Provence",
+    "type": "Rosé",
+    "cepages": [
+      "Grenache",
+      "Cinsault",
+      "Syrah"
+    ],
+    "profil": [
+      "Frais",
+      "Pêche",
+      "Gourmand"
+    ],
+    "accord": "Salade niçoise ou poissons grillés",
+    "millesime": 2024,
+    "lat": 43.2584,
+    "lng": 6.5975,
+    "note": "Classique estival, très désaltérant et net."
+  },
+  {
+    "nom": "Billecart-Salmon",
+    "cuvee": "Brut Réserve",
+    "appellation": "Champagne (Mareuil-sur-Aÿ)",
+    "type": "Effervescent",
+    "cepages": [
+      "Pinot Meunier",
+      "Pinot Noir",
+      "Chardonnay"
+    ],
+    "profil": [
+      "Bulles fines",
+      "Poire",
+      "Brioché"
+    ],
+    "accord": "Saint-Jacques poêlées ou apéritif",
+    "millesime": "NV",
+    "lat": 49.0489,
+    "lng": 4.0414,
+    "note": "Très grande finesse, finale persistante."
+  },
+  {
+    "nom": "Domaine Jean Foillard",
+    "cuvee": "Côte du Py",
+    "appellation": "Morgon (Beaujolais)",
+    "type": "Rouge",
+    "cepages": [
+      "Gamay"
+    ],
+    "profil": [
+      "Fruité",
+      "Cerise",
+      "Soyeux"
+    ],
+    "accord": "Charcuterie lyonnaise ou volaille rôtie",
+    "millesime": 2022,
+    "lat": 46.1539,
+    "lng": 4.6964,
+    "note": "Un Gamay profond et élégant, un régal."
+  },
+  {
+    "nom": "Domaine Vacheron",
+    "cuvee": "Sancerre Blanc",
+    "appellation": "Sancerre (Vallée de la Loire)",
+    "type": "Blanc",
+    "cepages": [
+      "Sauvignon Blanc"
+    ],
+    "profil": [
+      "Tendu",
+      "Fleurs blanches",
+      "Silex"
+    ],
+    "accord": "Crottin de Chavignol ou tartare de daurade",
+    "millesime": 2023,
+    "lat": 47.3316,
+    "lng": 2.8388,
+    "note": "Précis et salin, belle longueur en bouche."
+  }
+]
+
